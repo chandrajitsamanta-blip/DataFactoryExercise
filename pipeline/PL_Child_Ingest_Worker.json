@@ -1,6 +1,64 @@
 {
 	"name": "PL_Child_Ingest_Worker",
 	"properties": {
+		"activities": [
+			{
+				"name": "Sw_Source_System",
+				"type": "Switch",
+				"dependsOn": [],
+				"userProperties": [],
+				"typeProperties": {
+					"on": {
+						"value": "@pipeline().parameters.p_source_system",
+						"type": "Expression"
+					},
+					"cases": [
+						{
+							"value": "MYSQL"
+						},
+						{
+							"value": "POSTGRES"
+						},
+						{
+							"value": "FILE_CSV"
+						},
+						{
+							"value": "FILE_EXCEL"
+						}
+					]
+				}
+			}
+		],
+		"parameters": {
+			"p_source_id": {
+				"type": "string",
+				"defaultValue": "0"
+			},
+			"p_source_system": {
+				"type": "string",
+				"defaultValue": "MYSQL"
+			},
+			"p_source_object": {
+				"type": "string",
+				"defaultValue": "orders_header"
+			},
+			"p_load_type": {
+				"type": "string",
+				"defaultValue": "FULL"
+			},
+			"p_watermark_col": {
+				"type": "string",
+				"defaultValue": "updated_at"
+			},
+			"p_last_watermark": {
+				"type": "string",
+				"defaultValue": "2026-01-01 00:00:00"
+			},
+			"p_target_folder": {
+				"type": "string",
+				"defaultValue": "bronze/test"
+			}
+		},
 		"annotations": []
 	}
 }
