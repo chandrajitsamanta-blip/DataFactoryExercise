@@ -1,0 +1,101 @@
+{
+	"name": "PL_Master_Orchestrator",
+	"properties": {
+		"activities": [
+			{
+				"name": "Val_Check_CSV",
+				"type": "Validation",
+				"dependsOn": [],
+				"userProperties": [],
+				"typeProperties": {
+					"dataset": {
+						"referenceName": "DS_File_CSV",
+						"type": "DatasetReference",
+						"parameters": {
+							"p_rel_path": "csv/inventory_snapshot.csv"
+						}
+					},
+					"timeout": "0.00:01:00",
+					"sleep": 10
+				}
+			},
+			{
+				"name": "Web_Get_FX",
+				"type": "WebActivity",
+				"dependsOn": [
+					{
+						"activity": "Val_Check_CSV",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"method": "GET",
+					"url": "https://frankfurter.app"
+				}
+			},
+			{
+				"name": "Set_FX_Rate",
+				"type": "SetVariable",
+				"dependsOn": [
+					{
+						"activity": "Web_Get_FX",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"variableName": "v_usd_inr",
+					"value": {
+						"value": "@string(activity('Web_Get_FX').output.rate.INR)",
+						"type": "Expression"
+					}
+				}
+			},
+			{
+				"name": "Lkp_Control_Table",
+				"type": "Lookup",
+				"dependsOn": [
+					{
+						"activity": "Set_FX_Rate",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": []
+			}
+		],
+		"variables": {
+			"v_usd_inr": {
+				"type": "String"
+			},
+			"v_skipped": {
+				"type": "Array"
+			}
+		},
+		"annotations": []
+	}
+}
