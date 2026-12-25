@@ -3,29 +3,15 @@
 	"properties": {
 		"activities": [
 			{
-				"name": "Sw_Source_System",
-				"type": "Switch",
+				"name": "If Condition1",
+				"type": "IfCondition",
 				"dependsOn": [],
 				"userProperties": [],
 				"typeProperties": {
-					"on": {
-						"value": "@pipeline().parameters.p_source_system",
+					"expression": {
+						"value": "@equals(pipeline().parameters.p_source_system, 'MYSQL')",
 						"type": "Expression"
-					},
-					"cases": [
-						{
-							"value": "MYSQL"
-						},
-						{
-							"value": "POSTGRES"
-						},
-						{
-							"value": "FILE_CSV"
-						},
-						{
-							"value": "FILE_EXCEL"
-						}
-					]
+					}
 				}
 			}
 		],
