@@ -5,13 +5,22 @@
 			"referenceName": "LS_FileSystem_Local",
 			"type": "LinkedServiceReference"
 		},
+		"parameters": {
+			"p_rel_path": {
+				"type": "string"
+			}
+		},
 		"annotations": [],
 		"type": "DelimitedText",
 		"typeProperties": {
 			"location": {
-				"type": "FileServerLocation"
+				"type": "FileServerLocation",
+				"folderPath": {
+					"value": "@dataset().p_rel_path",
+					"type": "Expression"
+				}
 			},
-			"columnDelimiter": ",",
+			"columnDelimiter": "|",
 			"escapeChar": "\\",
 			"firstRowAsHeader": true,
 			"quoteChar": "\""

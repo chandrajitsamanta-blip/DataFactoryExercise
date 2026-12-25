@@ -1,0 +1,25 @@
+{
+	"name": "DS_File_Binary",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_FileSystem_Local",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"p_rel_path": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "Binary",
+		"typeProperties": {
+			"location": {
+				"type": "FileServerLocation",
+				"folderPath": {
+					"value": "@dataset().p_rel_path",
+					"type": "Expression"
+				}
+			}
+		}
+	}
+}

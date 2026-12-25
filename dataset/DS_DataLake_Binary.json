@@ -1,0 +1,32 @@
+{
+	"name": "DS_DataLake_Binary",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_DataLake_Local",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"p_folder": {
+				"type": "string"
+			},
+			"p_file": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "Binary",
+		"typeProperties": {
+			"location": {
+				"type": "FileServerLocation",
+				"fileName": {
+					"value": "@dataset().p_file",
+					"type": "Expression"
+				},
+				"folderPath": {
+					"value": "@dataset().p_folder",
+					"type": "Expression"
+				}
+			}
+		}
+	}
+}
