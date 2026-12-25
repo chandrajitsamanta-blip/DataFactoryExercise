@@ -1,0 +1,16 @@
+{
+	"name": "CSInstance",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "fc6b6055-67aa-4c2a-804a-f0bf43af1579",
+		"tenantId": "0d045f0e-a12e-4d52-8497-8c56c0d313d2"
+	}
+}
