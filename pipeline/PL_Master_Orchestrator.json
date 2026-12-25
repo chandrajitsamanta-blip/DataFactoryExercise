@@ -98,6 +98,26 @@
 					},
 					"firstRowOnly": false
 				}
+			},
+			{
+				"name": "FE_Ingest_Sources",
+				"type": "ForEach",
+				"dependsOn": [
+					{
+						"activity": "Lkp_Control_Table",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"userProperties": [],
+				"typeProperties": {
+					"items": {
+						"value": "@activity('Lkp_Control_Table').output.value",
+						"type": "Expression"
+					},
+					"batchCount": 2
+				}
 			}
 		],
 		"variables": {
