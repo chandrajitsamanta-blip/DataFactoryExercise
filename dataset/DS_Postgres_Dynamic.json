@@ -1,0 +1,12 @@
+{
+	"name": "DS_Postgres_Dynamic",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_Postgres_Local",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "PostgreSqlV2Table",
+		"schema": []
+	}
+}

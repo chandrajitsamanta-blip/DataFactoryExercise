@@ -1,0 +1,12 @@
+{
+	"name": "DS_MySQL_Dynamic",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_MySQL_Local",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "MySqlTable",
+		"schema": []
+	}
+}

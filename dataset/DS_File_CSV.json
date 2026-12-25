@@ -1,0 +1,21 @@
+{
+	"name": "DS_File_CSV",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_FileSystem_Local",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "FileServerLocation"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": []
+	}
+}
