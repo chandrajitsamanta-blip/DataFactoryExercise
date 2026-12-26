@@ -1,17 +1,48 @@
 {
-	"name": "PL_Child_Ingest_Worker",
+	"name": "PL_Child_MYSQL",
 	"properties": {
 		"activities": [
 			{
-				"name": "If Condition1",
+				"name": "IF_INCREMENTAL",
 				"type": "IfCondition",
 				"dependsOn": [],
 				"userProperties": [],
 				"typeProperties": {
 					"expression": {
-						"value": "@equals(pipeline().parameters.p_source_system, 'MYSQL')",
+						"value": "@equals(pipeline().parameters.p_load_type, 'INCREMENTAL')",
 						"type": "Expression"
-					}
+					},
+					"ifTrueActivities": [
+						{
+							"name": "COPY_INCREMENTAL_DATA",
+							"type": "Copy",
+							"dependsOn": [],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 0,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"source": {
+									"type": "MySqlSource",
+									"query": {
+										"value": "SELECT * FROM @{pipeline().parameters.p_source_object}\nWHERE @{pipeline().parameters.p_watermark_col} > '@{pipeline().parameters.p_last_watermark}'",
+										"type": "Expression"
+									}
+								},
+								"enableStaging": false
+							},
+							"inputs": [
+								{
+									"referenceName": "DS_MySQL_Dynamic",
+									"type": "DatasetReference"
+								}
+							]
+						}
+					]
 				}
 			}
 		],
