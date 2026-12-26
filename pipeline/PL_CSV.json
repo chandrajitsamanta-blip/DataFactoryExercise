@@ -73,6 +73,40 @@
 						}
 					}
 				]
+			},
+			{
+				"name": "LOG_PROCESSIONG_STATUS",
+				"type": "Lookup",
+				"dependsOn": [
+					{
+						"activity": "COPY_FLAT_FILE_DATA",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "PostgreSqlV2Source",
+						"query": {
+							"value": "INSERT INTO meta.etl_audit_log(\npipeline_name, run_id, source_object, status)\nVALUES ( '@{pipeline().Pipeline}', '@{pipeline().RunId}',  '@{pipeline().parameters.p_file}', 'SUCCESS');",
+							"type": "Expression"
+						},
+						"queryTimeout": "02:00:00"
+					},
+					"dataset": {
+						"referenceName": "DS_Postgres_Dynamic",
+						"type": "DatasetReference"
+					}
+				}
 			}
 		],
 		"parameters": {
