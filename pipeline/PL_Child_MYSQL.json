@@ -33,12 +33,39 @@
 										"type": "Expression"
 									}
 								},
-								"enableStaging": false
+								"sink": {
+									"type": "ParquetSink",
+									"storeSettings": {
+										"type": "FileServerWriteSettings"
+									},
+									"formatSettings": {
+										"type": "ParquetWriteSettings"
+									}
+								},
+								"enableStaging": false,
+								"translator": {
+									"type": "TabularTranslator",
+									"typeConversion": true,
+									"typeConversionSettings": {
+										"allowDataTruncation": true,
+										"treatBooleanAsNumber": false
+									}
+								}
 							},
 							"inputs": [
 								{
 									"referenceName": "DS_MySQL_Dynamic",
 									"type": "DatasetReference"
+								}
+							],
+							"outputs": [
+								{
+									"referenceName": "DS_DataLake_Parquet",
+									"type": "DatasetReference",
+									"parameters": {
+										"p_folder": "@pipeline().parameters.p_target_folder",
+										"p_file": "@{pipeline().parameters.p_source_object}_@{utcNow('yyyyMMddHHmm')}.parquet"
+									}
 								}
 							]
 						}
