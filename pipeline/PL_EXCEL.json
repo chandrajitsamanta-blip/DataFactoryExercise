@@ -3,7 +3,7 @@
 	"properties": {
 		"activities": [
 			{
-				"name": "COPY_FLAT_FILE_DATA",
+				"name": "COPY_EXCEL_DATA",
 				"type": "Copy",
 				"dependsOn": [],
 				"policy": {
@@ -16,14 +16,11 @@
 				"userProperties": [],
 				"typeProperties": {
 					"source": {
-						"type": "DelimitedTextSource",
+						"type": "ExcelSource",
 						"storeSettings": {
 							"type": "FileServerReadSettings",
 							"recursive": true,
 							"enablePartitionDiscovery": false
-						},
-						"formatSettings": {
-							"type": "DelimitedTextReadSettings"
 						}
 					},
 					"sink": {
@@ -47,13 +44,14 @@
 				},
 				"inputs": [
 					{
-						"referenceName": "DS_File_CSV",
+						"referenceName": "DS_File_Excel",
 						"type": "DatasetReference",
 						"parameters": {
 							"p_rel_path": {
 								"value": "@pipeline().parameters.p_rel_path",
 								"type": "Expression"
-							}
+							},
+							"p_sheet": "Q4_Targets"
 						}
 					}
 				],
@@ -79,7 +77,7 @@
 				"type": "Lookup",
 				"dependsOn": [
 					{
-						"activity": "COPY_FLAT_FILE_DATA",
+						"activity": "COPY_EXCEL_DATA",
 						"dependencyConditions": [
 							"Succeeded"
 						]
