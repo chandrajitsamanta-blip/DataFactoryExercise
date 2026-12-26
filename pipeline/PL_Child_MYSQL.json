@@ -135,6 +135,40 @@
 						}
 					]
 				}
+			},
+			{
+				"name": "UPSERT_POSTGRES",
+				"type": "Lookup",
+				"dependsOn": [
+					{
+						"activity": "IF_INCREMENTAL",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "PostgreSqlV2Source",
+						"query": {
+							"value": "UPDATE meta.pipeline_control\nSET last_watermark = CURRENT_TIMESTAMP\nWHERE source_id = @{pipeline().parameters.p_source_id};\n\nINSERT INTO meta.etl_audit_log\n(pipeline_name, run_id, source_object, status)\nVALUES ('@{pipeline().Pipeline}', '@{pipeline().RunId}',\n        '@{pipeline().parameters.p_source_object}', 'SUCCESS');\n\nselect 1;",
+							"type": "Expression"
+						},
+						"queryTimeout": "02:00:00"
+					},
+					"dataset": {
+						"referenceName": "DS_Postgres_Dynamic",
+						"type": "DatasetReference"
+					}
+				}
 			}
 		],
 		"parameters": {
