@@ -116,7 +116,74 @@
 						"value": "@activity('Lkp_Control_Table').output.value",
 						"type": "Expression"
 					},
-					"batchCount": 2
+					"batchCount": 2,
+					"activities": [
+						{
+							"name": "Switch1",
+							"type": "Switch",
+							"dependsOn": [],
+							"userProperties": [],
+							"typeProperties": {
+								"on": {
+									"value": "@item().source_system",
+									"type": "Expression"
+								},
+								"cases": [
+									{
+										"value": "MYSQL",
+										"activities": [
+											{
+												"name": "MYSQL_PL",
+												"type": "ExecutePipeline",
+												"dependsOn": [],
+												"policy": {
+													"secureInput": false
+												},
+												"userProperties": [],
+												"typeProperties": {
+													"pipeline": {
+														"referenceName": "PL_Child_MYSQL",
+														"type": "PipelineReference"
+													},
+													"waitOnCompletion": true,
+													"parameters": {
+														"p_source_id": {
+															"value": "@int(coalesce(item()?.source_id, 0))",
+															"type": "Expression"
+														},
+														"p_source_system": {
+															"value": "@string(item()?.source_system)\n",
+															"type": "Expression"
+														},
+														"p_source_object": {
+															"value": "@string(item()?.source_object)\n",
+															"type": "Expression"
+														},
+														"p_load_type": {
+															"value": "@string(item()?.load_type)\n",
+															"type": "Expression"
+														},
+														"p_watermark_col": {
+															"value": "@string(item()?.watermark_col)\n",
+															"type": "Expression"
+														},
+														"p_last_watermark": {
+															"value": "@string(item()?.last_watermark)\n",
+															"type": "Expression"
+														},
+														"p_target_folder": {
+															"value": "@string(item()?.target_folder)\n",
+															"type": "Expression"
+														}
+													}
+												}
+											}
+										]
+									}
+								]
+							}
+						}
+					]
 				}
 			}
 		],
