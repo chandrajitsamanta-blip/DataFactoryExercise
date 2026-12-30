@@ -1,3 +1,4 @@
 # Ignore temporary and processed log files
+DataLake/
 Incoming/unstructured_logs/*.tmp
 Incoming/unstructured_logs/*.log
