@@ -179,6 +179,27 @@
 												}
 											}
 										]
+									},
+									{
+										"value": "FILE_CSV"
+									},
+									{
+										"value": "FILE_EXCEL"
+									}
+								],
+								"defaultActivities": [
+									{
+										"name": "Append variable1",
+										"type": "AppendVariable",
+										"dependsOn": [],
+										"userProperties": [],
+										"typeProperties": {
+											"variableName": "v_skipped",
+											"value": {
+												"value": "@string(item()?.source_object)\n",
+												"type": "Expression"
+											}
+										}
 									}
 								]
 							}
