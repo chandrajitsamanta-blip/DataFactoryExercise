@@ -271,6 +271,23 @@
 									"type": "DatasetReference"
 								}
 							}
+						},
+						{
+							"name": "Fail_Master_PL",
+							"type": "Fail",
+							"dependsOn": [
+								{
+									"activity": "Scr_Log_Error_Chd",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
+							"userProperties": [],
+							"typeProperties": {
+								"message": "@{replace(string(activity('Switch1').error?.message), '''', '')}",
+								"errorCode": "500"
+							}
 						}
 					]
 				}
