@@ -1,0 +1,3 @@
+# Ignore temporary and processed log files
+Incoming/unstructured_logs/*.tmp
+Incoming/unstructured_logs/*.log

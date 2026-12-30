@@ -1,0 +1,5 @@
+warehouse_code|sku_id|stock_qty|bin_locations|last_counted
+BLR-WH1|LAP-01|45|A1,A2,B4|2026-12-25
+BLR-WH1|MOU-02|320|C1,C2|2026-12-25
+MUM-WH2|MON-05|12|D9|2026-12-24
+DEL-WH3|KEY-09|0|NONE|2026-12-25

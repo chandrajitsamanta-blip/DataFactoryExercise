@@ -1,0 +1,16 @@
+[
+  {
+    "deviceId": "DEV-BLR-01",
+    "timestamp": "2026-12-25T10:00:00Z",
+    "location": {"lat": 12.891, "lon": 77.641, "zone": "ColdStorage-A"},
+    "metrics": {"temp_c": 4.2, "humidity_pct": 68, "battery_v": 3.6},
+    "alerts": []
+  },
+  {
+    "deviceId": "DEV-BLR-02",
+    "timestamp": "2026-12-25T10:05:00Z",
+    "location": {"lat": 12.892, "lon": 77.642, "zone": "ColdStorage-B"},
+    "metrics": {"temp_c": 9.8, "humidity_pct": 75},
+    "alerts": [{"code": "TEMP_HIGH", "severity": "CRITICAL"}]
+  }
+]

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Catalog vendor="TechSupplyIndia" generated="2026-12-25">
+  <Product id="LAP-01" category="Computing">
+    <Name>ProBook 15</Name>
+    <Specs cpu="i7" ram_gb="16" />
+    <Pricing currency="INR">75000</Pricing>
+  </Product>
+  <Product id="MON-05" category="Peripherals">
+    <Name>UltraWide 27</Name>
+    <Specs resolution="4K" hz="144" />
+    <Pricing currency="INR">22000</Pricing>
+  </Product>
+</Catalog>
