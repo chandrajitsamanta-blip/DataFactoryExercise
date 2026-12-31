@@ -5,8 +5,17 @@
 			"referenceName": "LS_REST_FX",
 			"type": "LinkedServiceReference"
 		},
+		"parameters": {
+			"p_rel_url": {
+				"type": "string",
+				"defaultValue": "v1/latest?base=USD&symbols=INR"
+			}
+		},
 		"annotations": [],
 		"type": "RestResource",
+		"typeProperties": {
+			"relativeUrl": "@dataset().p_rel_url"
+		},
 		"schema": []
 	}
 }
