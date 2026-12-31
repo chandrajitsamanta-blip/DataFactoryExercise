@@ -56,6 +56,113 @@
 						"type": "Expression"
 					}
 				}
+			},
+			{
+				"name": "FE_Process_Logs",
+				"type": "ForEach",
+				"dependsOn": [
+					{
+						"activity": "Flt_Only_Logs",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"userProperties": [],
+				"typeProperties": {
+					"items": {
+						"value": "@activity('Flt_Only_Logs').output.value",
+						"type": "Expression"
+					},
+					"activities": [
+						{
+							"name": "Copy_Log_Bronze",
+							"type": "Copy",
+							"dependsOn": [],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 0,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"source": {
+									"type": "BinarySource",
+									"storeSettings": {
+										"type": "FileServerReadSettings",
+										"recursive": true
+									},
+									"formatSettings": {
+										"type": "BinaryReadSettings"
+									}
+								},
+								"sink": {
+									"type": "BinarySink",
+									"storeSettings": {
+										"type": "FileServerWriteSettings"
+									}
+								},
+								"enableStaging": false
+							},
+							"inputs": [
+								{
+									"referenceName": "DS_File_Binary",
+									"type": "DatasetReference",
+									"parameters": {
+										"p_rel_path": "unstructured_logs/@{item().name}"
+									}
+								}
+							],
+							"outputs": [
+								{
+									"referenceName": "DS_DataLake_Binary",
+									"type": "DatasetReference",
+									"parameters": {
+										"p_folder": "bronze/logs",
+										"p_file": "@item().name"
+									}
+								}
+							]
+						},
+						{
+							"name": "Del_Local_Log",
+							"type": "Delete",
+							"dependsOn": [
+								{
+									"activity": "Copy_Log_Bronze",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 0,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"dataset": {
+									"referenceName": "DS_File_Binary",
+									"type": "DatasetReference",
+									"parameters": {
+										"p_rel_path": "unstructured_logs/@{item().name}"
+									}
+								},
+								"enableLogging": false,
+								"storeSettings": {
+									"type": "FileServerReadSettings",
+									"recursive": false,
+									"enablePartitionDiscovery": false
+								}
+							}
+						}
+					]
+				}
 			}
 		],
 		"annotations": []
