@@ -141,10 +141,6 @@
 												},
 												"userProperties": [],
 												"typeProperties": {
-													"pipeline": {
-														"referenceName": "PL_Child_MYSQL",
-														"type": "PipelineReference"
-													},
 													"waitOnCompletion": true,
 													"parameters": {
 														"p_source_id": {
@@ -285,7 +281,10 @@
 							],
 							"userProperties": [],
 							"typeProperties": {
-								"message": "@{replace(string(activity('Switch1').error?.message), '''', '')}",
+								"message": {
+									"value": "@{replace(string(activity('Switch1').error?.message), '''', '')}",
+									"type": "Expression"
+								},
 								"errorCode": "500"
 							}
 						}
