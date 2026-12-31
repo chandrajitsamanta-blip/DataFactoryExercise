@@ -194,6 +194,57 @@
 									"type": "DatasetReference"
 								}
 							}
+						},
+						{
+							"name": "Copy_IoT_JSON",
+							"type": "Copy",
+							"dependsOn": [],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 0,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"source": {
+									"type": "BinarySource",
+									"storeSettings": {
+										"type": "FileServerReadSettings",
+										"recursive": true
+									},
+									"formatSettings": {
+										"type": "BinaryReadSettings"
+									}
+								},
+								"sink": {
+									"type": "BinarySink",
+									"storeSettings": {
+										"type": "FileServerWriteSettings"
+									}
+								},
+								"enableStaging": false
+							},
+							"inputs": [
+								{
+									"referenceName": "DS_File_Binary",
+									"type": "DatasetReference",
+									"parameters": {
+										"p_rel_path": "json/iot_telemetry.json"
+									}
+								}
+							],
+							"outputs": [
+								{
+									"referenceName": "DS_DataLake_Binary",
+									"type": "DatasetReference",
+									"parameters": {
+										"p_folder": "bronze/semi_structured",
+										"p_file": "iot_telemetry_@{utcnow('yyyyMMdd')}.json"
+									}
+								}
+							]
 						}
 					]
 				}
