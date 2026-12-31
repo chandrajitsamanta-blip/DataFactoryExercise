@@ -1,0 +1,12 @@
+{
+	"name": "DS_REST_FX",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "LS_REST_FX",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "RestResource",
+		"schema": []
+	}
+}
