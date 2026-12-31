@@ -639,6 +639,35 @@
 								}
 							]
 						}
+					],
+					"defaultActivities": [
+						{
+							"name": "Lkp_Skipped",
+							"type": "Lookup",
+							"dependsOn": [],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 0,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"source": {
+									"type": "PostgreSqlV2Source",
+									"query": {
+										"value": "INSERT INTO meta.etl_audit_log\n(pipeline_name, run_id, source_object, status, error_message)\nVALUES (\n    '@{pipeline().Pipeline}',\n    '@{pipeline().RunId}',\n    '@{pipeline().parameters.p_source_object}',\n    'SKIPPED',\n    'Unsupported source_system: @{pipeline().parameters.p_source_system}'\n);\n\nSELECT 1 AS status;\n",
+										"type": "Expression"
+									},
+									"queryTimeout": "02:00:00"
+								},
+								"dataset": {
+									"referenceName": "DS_Postgres_Dynamic",
+									"type": "DatasetReference"
+								}
+							}
+						}
 					]
 				}
 			}
