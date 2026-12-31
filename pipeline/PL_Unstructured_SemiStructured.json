@@ -330,6 +330,40 @@
 									}
 								}
 							]
+						},
+						{
+							"name": "Lkp_XML_OK",
+							"type": "Lookup",
+							"dependsOn": [
+								{
+									"activity": "Copy_Vendor_XML",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 0,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"source": {
+									"type": "PostgreSqlV2Source",
+									"query": {
+										"value": "INSERT INTO meta.etl_audit_log\n(pipeline_name, run_id, source_object, status)\nVALUES ('@{pipeline().Pipeline}', '@{pipeline().RunId}',\n        'xml/vendor_catalog.xml', 'SUCCESS');\n\nSELECT 1 AS status;\n",
+										"type": "Expression"
+									},
+									"queryTimeout": "02:00:00"
+								},
+								"dataset": {
+									"referenceName": "DS_Postgres_Dynamic",
+									"type": "DatasetReference"
+								}
+							}
 						}
 					]
 				}
