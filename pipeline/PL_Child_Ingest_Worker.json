@@ -506,7 +506,7 @@
 							"value": "REST_API",
 							"activities": [
 								{
-									"name": "Copy_REST_API",
+									"name": "Copy_REST_FX",
 									"type": "Copy",
 									"dependsOn": [],
 									"policy": {
@@ -560,7 +560,7 @@
 									"type": "Lookup",
 									"dependsOn": [
 										{
-											"activity": "Copy_REST_API",
+											"activity": "Copy_REST_FX",
 											"dependencyConditions": [
 												"Succeeded"
 											]
@@ -587,10 +587,38 @@
 									}
 								},
 								{
-									"name": "Fail1",
-									"type": "Fail",
-									"dependsOn": [],
-									"userProperties": []
+									"name": "Lkp_REST_Fail",
+									"type": "Lookup",
+									"dependsOn": [
+										{
+											"activity": "Copy_REST_FX",
+											"dependencyConditions": [
+												"Failed"
+											]
+										}
+									],
+									"policy": {
+										"timeout": "0.12:00:00",
+										"retry": 0,
+										"retryIntervalInSeconds": 30,
+										"secureOutput": false,
+										"secureInput": false
+									},
+									"userProperties": [],
+									"typeProperties": {
+										"source": {
+											"type": "PostgreSqlV2Source",
+											"query": {
+												"value": "INSERT INTO meta.etl_audit_log\n(pipeline_name, run_id, source_object, status, error_message)\nVALUES ('@{pipeline().Pipeline}', '@{pipeline().RunId}',\n        '@{pipeline().parameters.p_source_object}', 'FAILED',\n        '@{replace(activity('Copy_REST_FX').error.message, '''', '')}');\n\nSELECT 0 AS status;\n",
+												"type": "Expression"
+											},
+											"queryTimeout": "02:00:00"
+										},
+										"dataset": {
+											"referenceName": "DS_Postgres_Dynamic",
+											"type": "DatasetReference"
+										}
+									}
 								}
 							]
 						}
