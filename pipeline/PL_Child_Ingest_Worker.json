@@ -158,6 +158,71 @@
 									}
 								}
 							]
+						},
+						{
+							"value": "POSTGRES",
+							"activities": [
+								{
+									"name": "Copy_POSTGRES",
+									"type": "Copy",
+									"dependsOn": [],
+									"policy": {
+										"timeout": "0.12:00:00",
+										"retry": 0,
+										"retryIntervalInSeconds": 30,
+										"secureOutput": false,
+										"secureInput": false
+									},
+									"userProperties": [],
+									"typeProperties": {
+										"source": {
+											"type": "PostgreSqlV2Source",
+											"query": {
+												"value": "@if(\n  equals(pipeline().parameters.p_load_type, 'INCREMENTAL'),\n  concat('SELECT * FROM ', pipeline().parameters.p_source_object,\n         ' WHERE ', pipeline().parameters.p_watermark_col,\n         ' > ''', pipeline().parameters.p_last_watermark, ''''),\n  concat('SELECT * FROM ', pipeline().parameters.p_source_object)\n)\n",
+												"type": "Expression"
+											},
+											"queryTimeout": "02:00:00"
+										},
+										"sink": {
+											"type": "ParquetSink",
+											"storeSettings": {
+												"type": "FileServerWriteSettings"
+											},
+											"formatSettings": {
+												"type": "ParquetWriteSettings"
+											}
+										},
+										"enableStaging": false,
+										"translator": {
+											"type": "TabularTranslator",
+											"typeConversion": true,
+											"typeConversionSettings": {
+												"allowDataTruncation": true,
+												"treatBooleanAsNumber": false
+											}
+										}
+									},
+									"inputs": [
+										{
+											"referenceName": "DS_Postgres_Dynamic",
+											"type": "DatasetReference"
+										}
+									],
+									"outputs": [
+										{
+											"referenceName": "DS_DataLake_Parquet",
+											"type": "DatasetReference",
+											"parameters": {
+												"p_folder": "@pipeline().parameters.p_target_folder",
+												"p_file": {
+													"value": "@{replace(pipeline().parameters.p_source_object, '.','_')}_@{toLower(pipeline().parameters.p_load_type)}_@{utcNow('yyyyMMddHHmm')}.parquet",
+													"type": "Expression"
+												}
+											}
+										}
+									]
+								}
+							]
 						}
 					]
 				}
