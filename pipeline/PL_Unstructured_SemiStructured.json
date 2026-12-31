@@ -3,7 +3,7 @@
 	"properties": {
 		"activities": [
 			{
-				"name": "unstructured_logs",
+				"name": "Meta_Scan_Logs",
 				"type": "GetMetadata",
 				"dependsOn": [],
 				"policy": {
@@ -13,7 +13,26 @@
 					"secureOutput": false,
 					"secureInput": false
 				},
-				"userProperties": []
+				"userProperties": [],
+				"typeProperties": {
+					"dataset": {
+						"referenceName": "DS_File_Binary",
+						"type": "DatasetReference",
+						"parameters": {
+							"p_rel_path": "unstructured_logs"
+						}
+					},
+					"fieldList": [
+						"childItems"
+					],
+					"storeSettings": {
+						"type": "FileServerReadSettings",
+						"enablePartitionDiscovery": false
+					},
+					"formatSettings": {
+						"type": "BinaryReadSettings"
+					}
+				}
 			}
 		],
 		"annotations": []
