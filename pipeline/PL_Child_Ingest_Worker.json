@@ -102,6 +102,60 @@
 											"type": "DatasetReference"
 										}
 									}
+								},
+								{
+									"name": "Lkp_MySQL_Fail",
+									"type": "Lookup",
+									"dependsOn": [
+										{
+											"activity": "Copy_MySQL",
+											"dependencyConditions": [
+												"Failed"
+											]
+										}
+									],
+									"policy": {
+										"timeout": "0.12:00:00",
+										"retry": 0,
+										"retryIntervalInSeconds": 30,
+										"secureOutput": false,
+										"secureInput": false
+									},
+									"userProperties": [],
+									"typeProperties": {
+										"source": {
+											"type": "PostgreSqlV2Source",
+											"query": {
+												"value": "INSERT INTO meta.etl_audit_log\n(pipeline_name, run_id, source_object, status, error_message)\nVALUES ('@{pipeline().Pipeline}', '@{pipeline().RunId}',\n        '@{pipeline().parameters.p_source_object}', 'FAILED',\n        '@{replace(activity('Copy_MySQL').error.message, '''', '')}');\n\nSELECT 0 AS status;\n",
+												"type": "Expression"
+											},
+											"queryTimeout": "02:00:00"
+										},
+										"dataset": {
+											"referenceName": "DS_Postgres_Dynamic",
+											"type": "DatasetReference"
+										}
+									}
+								},
+								{
+									"name": "Fail_Copy_MySql",
+									"type": "Fail",
+									"dependsOn": [
+										{
+											"activity": "Lkp_MySQL_Fail",
+											"dependencyConditions": [
+												"Succeeded"
+											]
+										}
+									],
+									"userProperties": [],
+									"typeProperties": {
+										"message": {
+											"value": "'@{replace(activity('Copy_MySQL').error.message, '''', '')}'",
+											"type": "Expression"
+										},
+										"errorCode": "500"
+									}
 								}
 							]
 						}
