@@ -619,6 +619,23 @@
 											"type": "DatasetReference"
 										}
 									}
+								},
+								{
+									"name": "Fail_REST",
+									"type": "Fail",
+									"dependsOn": [
+										{
+											"activity": "Lkp_REST_Fail",
+											"dependencyConditions": [
+												"Succeeded"
+											]
+										}
+									],
+									"userProperties": [],
+									"typeProperties": {
+										"message": "REST API FX Ingestion Failed",
+										"errorCode": "503"
+									}
 								}
 							]
 						}
