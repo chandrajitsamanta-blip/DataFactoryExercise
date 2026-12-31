@@ -33,6 +33,29 @@
 						"type": "BinaryReadSettings"
 					}
 				}
+			},
+			{
+				"name": "Flt_Only_Logs",
+				"type": "Filter",
+				"dependsOn": [
+					{
+						"activity": "Meta_Scan_Logs",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"userProperties": [],
+				"typeProperties": {
+					"items": {
+						"value": "@activity('Meta_Scan_Logs').output.childItems",
+						"type": "Expression"
+					},
+					"condition": {
+						"value": "@endswith(item().name, '.log')",
+						"type": "Expression"
+					}
+				}
 			}
 		],
 		"annotations": []
