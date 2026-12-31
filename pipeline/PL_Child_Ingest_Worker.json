@@ -1,6 +1,48 @@
 {
 	"name": "PL_Child_Ingest_Worker",
 	"properties": {
+		"activities": [
+			{
+				"name": "Sw_Source_System",
+				"type": "Switch",
+				"dependsOn": [],
+				"userProperties": [],
+				"typeProperties": {
+					"on": {
+						"value": "@pipeline().parameters.p_source_system",
+						"type": "Expression"
+					},
+					"cases": [
+						{
+							"value": "MYSQL"
+						}
+					]
+				}
+			}
+		],
+		"parameters": {
+			"p_source_id": {
+				"type": "int"
+			},
+			"p_source_system": {
+				"type": "string"
+			},
+			"p_source_object": {
+				"type": "string"
+			},
+			"p_load_type": {
+				"type": "string"
+			},
+			"p_watermark_col": {
+				"type": "string"
+			},
+			"p_last_watermark": {
+				"type": "string"
+			},
+			"p_target_folder": {
+				"type": "string"
+			}
+		},
 		"annotations": []
 	}
 }
