@@ -538,13 +538,20 @@
 									"inputs": [
 										{
 											"referenceName": "DS_REST_FX",
-											"type": "DatasetReference"
+											"type": "DatasetReference",
+											"parameters": {
+												"p_rel_url": "@pipeline().parameters.p_source_object"
+											}
 										}
 									],
 									"outputs": [
 										{
 											"referenceName": "DS_DataLake_Binary",
-											"type": "DatasetReference"
+											"type": "DatasetReference",
+											"parameters": {
+												"p_folder": "@pipeline().parameters.p_target_folder",
+												"p_file": "fx_rates_@{utcnow('yyyyMMddHHmm')}.json"
+											}
 										}
 									]
 								}
