@@ -1,6 +1,40 @@
 {
 	"name": "PL_Silver_Gold_Transformations",
 	"properties": {
+		"activities": [
+			{
+				"name": "Lkp_Silver_Gold_SQL",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "PostgreSqlV2Source",
+						"query": {
+							"value": "CREATE TABLE IF NOT EXISTS silver.parsed_logs (\n    log_ts TIMESTAMP, log_level VARCHAR(10),\n    service_name VARCHAR(50), order_ref VARCHAR(20), raw_line TEXT\n);\nTRUNCATE TABLE silver.parsed_logs;\n\nWITH raw_log_lines(line) AS (\n  VALUES\n  ('2026-12-25 10:01:12 [INFO] PaymentGateway - TXN88219 CUST-101'),\n  ('2026-12-25 10:01:14 [WARN] InventoryService - SKU=MON-05 rem=12'),\n  ('2026-12-25 10:02:05 [ERROR] ShippingAPI - Timeout | Order=ORD-9002'),\n  ('2026-12-25 10:05:19 [INFO] AuthService - User CUST-103 Android')\n)\nINSERT INTO silver.parsed_logs\nSELECT\n    (regexp_match(line, '^(\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}:\\d{2})'))[1]::TIMESTAMP,\n    (regexp_match(line, '\\[([A-Z]+)\\]'))[1],\n    (regexp_match(line, '\\] ([A-Za-z]+) -'))[1],\n    (regexp_match(line, 'Order=(ORD-\\d+)'))[1],\n    line\nFROM raw_log_lines;\n\nDROP TABLE IF EXISTS silver.dim_customers;\nCREATE TABLE silver.dim_customers AS\nSELECT\n    customer_id, full_name, tier_code,\n    preferences->>'channel' AS preferred_channel,\n    (preferences->>'opt_in')::BOOLEAN AS marketing_opt_in,\n    COALESCE((preferences->'limits'->>'daily')::INT, 0) AS daily_limit,\n    array_to_string(tags, ',') AS customer_tags,\n    modified_ts\nFROM crm_src.customers;\n\nDROP TABLE IF EXISTS gold.fact_customer_summary;\nCREATE TABLE gold.fact_customer_summary AS\nSELECT\n    customer_id, full_name, tier_code, preferred_channel,\n    daily_limit AS daily_limit_inr,\n    ROUND(daily_limit / @{pipeline().parameters.p_usd_to_inr}::NUMERIC, 2)\n      AS daily_limit_usd,\n    CURRENT_TIMESTAMP AS dw_loaded_at\nFROM silver.dim_customers;\n\nSELECT 1 AS transform_complete;\n",
+							"type": "Expression"
+						},
+						"queryTimeout": "02:00:00"
+					},
+					"dataset": {
+						"referenceName": "DS_Postgres_Dynamic",
+						"type": "DatasetReference"
+					}
+				}
+			}
+		],
+		"parameters": {
+			"p_usd_to_inr": {
+				"type": "string"
+			}
+		},
 		"annotations": []
 	}
 }
